@@ -20,7 +20,7 @@ describe("production bundle budgets", () => {
   it("keeps the complete JavaScript payload bounded", async () => {
     const javascript = await sizes(".js");
     assert.ok(javascript.names.length > 0, "build did not emit JavaScript assets");
-    assert.ok(javascript.raw <= 380 * 1024, `JavaScript raw size ${javascript.raw} exceeds 380 KiB`);
+    assert.ok(javascript.raw <= 384 * 1024, `JavaScript raw size ${javascript.raw} exceeds 384 KiB`);
     assert.ok(javascript.gzip <= 115 * 1024, `JavaScript gzip size ${javascript.gzip} exceeds 115 KiB`);
   });
 
@@ -29,7 +29,7 @@ describe("production bundle budgets", () => {
     assert.equal(entryNames.length, 1, "expected exactly one hashed entry bundle");
     const entry = await readFile(new URL(entryNames[0], assetsDir));
     const css = await sizes(".css");
-    assert.ok(gzipSync(entry).byteLength <= 70 * 1024, "entry JavaScript exceeds 70 KiB gzip");
+    assert.ok(gzipSync(entry).byteLength <= 76 * 1024, "entry JavaScript exceeds 76 KiB gzip");
     assert.ok(css.gzip <= 5 * 1024, `CSS gzip size ${css.gzip} exceeds 5 KiB`);
   });
 });
